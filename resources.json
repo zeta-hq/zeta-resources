@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "assets": {
+    "zeta.brand-icon": {
+      "path": "brand/brand-icon.svg",
+      "contentType": "image/svg+xml",
+      "purpose": "favicon, app icon, product avatar, integration cover",
+      "mutable": false
+    },
+    "zeta.visual-reference": {
+      "path": "reference/DESIGN_EXAMPLE.jpg",
+      "contentType": "image/jpeg",
+      "purpose": "brand reference only",
+      "mutable": false
+    },
+    "zeta.tokens.css": {
+      "path": "styles/tokens.css",
+      "contentType": "text/css",
+      "purpose": "canonical ZETA design tokens",
+      "mutable": false
+    },
+    "zeta.tokens.scss": {
+      "path": "styles/tokens.scss",
+      "contentType": "text/x-scss",
+      "purpose": "SCSS adapter for ZETA design tokens",
+      "mutable": false
+    }
+  }
+}

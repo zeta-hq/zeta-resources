@@ -1,0 +1,124 @@
+/* Канонические токены ZETA. По умолчанию используется тёмная тема. */
+:root {
+  /* Базовая палитра из брендбука. */
+  --zeta-color-green-400: #b6ff38;
+  --zeta-color-green-500: #9ee629;
+  --zeta-color-green-600: #7ebc1f;
+  --zeta-color-black: #0d0e10;
+  --zeta-color-steel-100: #e6e8eb;
+  --zeta-color-steel-300: #a7acb3;
+  --zeta-color-steel-500: #7f8791;
+  --zeta-color-steel-700: #454b54;
+  --zeta-color-steel-900: #1d2127;
+  --zeta-color-white: #f2f4f3;
+  --zeta-color-red-500: #ff3b30;
+  --zeta-color-blue-500: #3a70ff;
+  --zeta-color-yellow-500: #ffb60a;
+  --zeta-color-purple-500: #a265ff;
+
+  /* Основа компоновки и типографики. */
+  --zeta-space-0: 0;
+  --zeta-space-1: 0.25rem;
+  --zeta-space-2: 0.5rem;
+  --zeta-space-3: 0.75rem;
+  --zeta-space-4: 1rem;
+  --zeta-space-5: 1.25rem;
+  --zeta-space-6: 1.5rem;
+  --zeta-space-8: 2rem;
+  --zeta-space-10: 2.5rem;
+  --zeta-space-12: 3rem;
+  --zeta-space-16: 4rem;
+  --zeta-space-20: 5rem;
+  --zeta-space-24: 6rem;
+
+  --zeta-font-family-ui: "Inter", Arial, sans-serif;
+  --zeta-font-family-display: "Space Grotesk", Arial, sans-serif;
+  --zeta-font-family-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  --zeta-font-size-xs: 0.75rem;
+  --zeta-font-size-sm: 0.875rem;
+  --zeta-font-size-md: 1rem;
+  --zeta-font-size-lg: 1.125rem;
+  --zeta-font-size-xl: 1.25rem;
+  --zeta-font-size-2xl: 1.5rem;
+  --zeta-font-size-3xl: 2rem;
+  --zeta-font-size-4xl: 2.5rem;
+  --zeta-font-weight-regular: 400;
+  --zeta-font-weight-medium: 500;
+  --zeta-font-weight-semibold: 600;
+  --zeta-font-weight-bold: 700;
+  --zeta-line-height-tight: 1.1;
+  --zeta-line-height-normal: 1.5;
+  --zeta-line-height-relaxed: 1.7;
+  --zeta-letter-spacing-display: -0.02em;
+  --zeta-letter-spacing-caps: 0.08em;
+
+  --zeta-radius-sm: 0.25rem;
+  --zeta-radius-md: 0.5rem;
+  --zeta-radius-lg: 0.75rem;
+  --zeta-radius-xl: 1rem;
+  --zeta-radius-pill: 9999px;
+  --zeta-border-width: 1px;
+  --zeta-shadow-sm: 0 0.125rem 0.5rem rgb(0 0 0 / 18%);
+  --zeta-shadow-md: 0 0.5rem 1.5rem rgb(0 0 0 / 24%);
+  --zeta-shadow-lg: 0 1rem 3rem rgb(0 0 0 / 32%);
+  --zeta-transition-fast: 120ms ease;
+  --zeta-transition-base: 200ms ease;
+  --zeta-transition-slow: 320ms ease;
+  --zeta-z-index-base: 0;
+  --zeta-z-index-raised: 10;
+  --zeta-z-index-dropdown: 100;
+  --zeta-z-index-sticky: 200;
+  --zeta-z-index-modal: 300;
+  --zeta-z-index-toast: 400;
+}
+
+:root,
+[data-theme='dark'] {
+  --zeta-color-surface-canvas: var(--zeta-color-black);
+  --zeta-color-surface-base: var(--zeta-color-steel-900);
+  --zeta-color-surface-raised: var(--zeta-color-steel-700);
+  --zeta-color-surface-overlay: var(--zeta-color-steel-700);
+  --zeta-color-text-primary: var(--zeta-color-white);
+  --zeta-color-text-secondary: var(--zeta-color-steel-300);
+  --zeta-color-text-muted: var(--zeta-color-steel-500);
+  --zeta-color-text-inverse: var(--zeta-color-black);
+  --zeta-color-border-subtle: var(--zeta-color-steel-900);
+  --zeta-color-border-default: var(--zeta-color-steel-700);
+  --zeta-color-border-strong: var(--zeta-color-steel-500);
+  --zeta-color-action-primary: var(--zeta-color-green-400);
+  --zeta-color-action-primary-hover: var(--zeta-color-green-500);
+  --zeta-color-action-primary-active: var(--zeta-color-green-600);
+  --zeta-color-action-secondary: var(--zeta-color-steel-700);
+  --zeta-color-action-secondary-hover: var(--zeta-color-steel-500);
+  --zeta-color-status-success: var(--zeta-color-green-400);
+  --zeta-color-status-danger: var(--zeta-color-red-500);
+  --zeta-color-status-info: var(--zeta-color-blue-500);
+  --zeta-color-status-warning: var(--zeta-color-yellow-500);
+  --zeta-color-status-accent: var(--zeta-color-purple-500);
+  --zeta-color-focus-ring: var(--zeta-color-green-400);
+}
+
+[data-theme='light'] {
+  --zeta-color-surface-canvas: var(--zeta-color-white);
+  --zeta-color-surface-base: var(--zeta-color-steel-100);
+  --zeta-color-surface-raised: var(--zeta-color-white);
+  --zeta-color-surface-overlay: var(--zeta-color-white);
+  --zeta-color-text-primary: var(--zeta-color-black);
+  --zeta-color-text-secondary: var(--zeta-color-steel-700);
+  --zeta-color-text-muted: var(--zeta-color-steel-500);
+  --zeta-color-text-inverse: var(--zeta-color-white);
+  --zeta-color-border-subtle: var(--zeta-color-steel-100);
+  --zeta-color-border-default: var(--zeta-color-steel-300);
+  --zeta-color-border-strong: var(--zeta-color-steel-500);
+  --zeta-color-action-primary: var(--zeta-color-green-600);
+  --zeta-color-action-primary-hover: var(--zeta-color-green-500);
+  --zeta-color-action-primary-active: var(--zeta-color-green-400);
+  --zeta-color-action-secondary: var(--zeta-color-steel-100);
+  --zeta-color-action-secondary-hover: var(--zeta-color-steel-300);
+  --zeta-color-status-success: var(--zeta-color-green-600);
+  --zeta-color-status-danger: var(--zeta-color-red-500);
+  --zeta-color-status-info: var(--zeta-color-blue-500);
+  --zeta-color-status-warning: var(--zeta-color-yellow-500);
+  --zeta-color-status-accent: var(--zeta-color-purple-500);
+  --zeta-color-focus-ring: var(--zeta-color-green-600);
+}
