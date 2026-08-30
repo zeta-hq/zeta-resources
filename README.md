@@ -18,13 +18,13 @@
 
 ## Подключение
 
-Приложения должны фиксировать версию ресурса в зависимости (пакет, Git tag или
-собственная копия с указанием исходной версии) и обращаться к ассету по ключу
-из `resources.json`. Для просмотра и скачивания используйте файлы из этого
-репозитория; не создавайте альтернативные версии знака без согласования.
+Приложения обращаются к ассету по ключу из `resources.json` и для production
+фиксируют опубликованный tag. Runtime-подключение, CDN и правила применения
+определяет [контракт брендбука](https://github.com/zeta-hq/zeta-brand-book/blob/main/ai/resource-contract.md);
+локальные копии токенов и брендового знака не создаются.
 
 Пример URL для прямого подключения после первого релизного тега:
 
 ```text
-https://raw.githubusercontent.com/zeta-hq/zeta-resources/<tag>/brand/brand-icon.svg
+https://cdn.jsdelivr.net/gh/zeta-hq/zeta-resources@<tag>/brand/brand-icon.svg
 ```
