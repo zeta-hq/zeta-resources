@@ -1,0 +1,65 @@
+name: ZETA resources
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: resources-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m unittest discover -s tests
+          python3 -m py_compile server.py
+          python3 bundle.py "$GITHUB_SHA" > "$RUNNER_TEMP/bundle.json"
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish reviewed bundle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 bundle.py "$GITHUB_SHA" > "$RUNNER_TEMP/bundle.json"
+          tag="assets-$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          if ! gh release view "$tag" > /dev/null 2>&1; then
+            gh release create "$tag" "$RUNNER_TEMP/bundle.json" --target "$GITHUB_SHA" --latest --title "$tag" --notes "Validated ZETA public resources"
+          fi
+  server:
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        id: image
+        with:
+          context: .
+          push: true
+          tags: ghcr.io/zeta-hq/zeta-resources:sha-${{ github.sha }}
+      - run: echo "${{ steps.image.outputs.digest }}" >> "$GITHUB_STEP_SUMMARY"
