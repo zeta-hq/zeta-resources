@@ -20,13 +20,17 @@
 
 ## Подключение
 
-Приложения обращаются к ассету по ключу из `resources.json` и для production
-фиксируют опубликованный tag. Runtime-подключение, CDN и правила применения
-определяет [контракт брендбука](https://github.com/zeta-hq/zeta-brand-book/blob/main/ai/resource-contract.md);
-локальные копии токенов и брендового знака не создаются.
+- https://zeta.eiztrips.dev/resources/styles/tokens.css
+- https://zeta.eiztrips.dev/resources/brand/brand-icon.svg
+- https://zeta.eiztrips.dev/resources/manifest.json
 
-Пример URL для прямого подключения после первого релизного тега:
+Меняйте исходники через PR. Перед слиянием проверьте `python3 -m unittest discover -s tests`.
+После merge в main GitHub Actions публикует проверенный bundle.json в Releases.
+Сервис платформы опрашивает последний релиз каждые 60 секунд и переключается
+после проверки файлов в RustFS. URL конкретного коммита — `/resources/v/<полный SHA>/styles/tokens.css`.
+Для отката верните нужный релиз через `gh release edit assets-<SHA> --latest`.
+Новые ресурсы публикуйте до приложений, которые их используют.
 
-```text
-https://cdn.jsdelivr.net/gh/zeta-hq/zeta-resources@<tag>/brand/brand-icon.svg
-```
+Ручной запуск workflow также собирает образ сервиса. Изменения server.py и
+валидатора в работающем сервисе требуют обновления digest в zeta-platform.
+Обычная публикация CSS и SVG не перезапускает приложения.
